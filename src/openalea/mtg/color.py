@@ -1,7 +1,10 @@
 # Header
 
 import numpy as np
-from matplotlib import cm
+try:
+    from matplotlib import colormap as cm
+except ImportError:
+    from matplotlib import cm
 from matplotlib.colors import Normalize, LogNorm
 
 def colormap(g, property_name, cmap='jet',lognorm=True):
