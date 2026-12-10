@@ -2,7 +2,7 @@
 
 import numpy as np
 try:
-    from matplotlib import colormap as cm
+    from matplotlib import colormaps as cm
 except ImportError:
     from matplotlib import cm
 from matplotlib.colors import Normalize, LogNorm

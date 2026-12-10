@@ -1,11 +1,11 @@
 import numpy as np
 import matplotlib as mpl
 try:
-    from matplotlib import colormap as cm
+    from matplotlib import colormaps as cm
 except ImportError:
     from matplotlib import cm
 from matplotlib.colors import Normalize, LogNorm, cnames, ListedColormap
-from matplotlib import colorbar
+import matplotlib.colorbar as mpc
 from matplotlib import pyplot
 import openalea.plantgl.all as pgl
 
@@ -72,7 +72,7 @@ def colorbar(g, property_name, cmap='jet',lognorm=True, N=5, fmt='%.1e'):
     values = norm(values)
 
 
-    cb = colorbar.ColorbarBase(ax, cmap=_cmap,
+    cb = mpc.ColorbarBase(ax, cmap=_cmap,
                                norm=norm,
                                ticks=ticks,
                                orientation='horizontal')
@@ -109,7 +109,7 @@ def colorbar_lut(g, property_name, colors=[], N=5, fmt='%d'):
 
     cmap = ListedColormap(array_colors)
 
-    cb = colorbar.ColorbarBase(ax, cmap=cmap,
+    cb = mpc.ColorbarBase(ax, cmap=cmap,
                                    ticks=ticks,
                                    boundaries=ticks,
                                    orientation='horizontal')
