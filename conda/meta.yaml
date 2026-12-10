@@ -42,7 +42,6 @@ test:
     {% for dep in test_deps %}
     - {{ dep }}
     {% endfor %}
-    - openalea.lpy
   imports:
     - openalea.mtg
   source_files:
