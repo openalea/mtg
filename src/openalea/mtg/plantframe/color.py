@@ -1,8 +1,11 @@
 import numpy as np
-from pylab import cm
-import matplotlib
-from matplotlib.colors import Normalize, LogNorm
 import matplotlib as mpl
+try:
+    from matplotlib import colormaps as cm
+except ImportError:
+    from matplotlib import cm
+from matplotlib.colors import Normalize, LogNorm, cnames, ListedColormap
+import matplotlib.colorbar as mpc
 from matplotlib import pyplot
 import openalea.plantgl.all as pgl
 
@@ -44,7 +47,7 @@ def lut(g, property_name, colors=[], N=0):
     #m, M = int(values.min()), int(values.max())
 
     if not colors:
-        colors = [hex2color(c) for c in list(matplotlib.colors.cnames.values())]
+        colors = [hex2color(c) for c in cnames.values()]
 
     n = len(colors)
     if n < max(values):
@@ -69,10 +72,10 @@ def colorbar(g, property_name, cmap='jet',lognorm=True, N=5, fmt='%.1e'):
     values = norm(values)
 
 
-    cb = mpl.colorbar.ColorbarBase(ax, cmap=_cmap,
-                                   norm=norm,
-                                   ticks=ticks,
-                                   orientation='horizontal')
+    cb = mpc.ColorbarBase(ax, cmap=_cmap,
+                               norm=norm,
+                               ticks=ticks,
+                               orientation='horizontal')
     cb.ax.set_xticklabels([fmt%x for x in ticks])# horizontal colorbar
     cb.set_label(property_name)
 
@@ -86,7 +89,7 @@ def colorbar_lut(g, property_name, colors=[], N=5, fmt='%d'):
     ax = fig.add_axes([0.05, 0.65, 0.9, 0.15])
 
     if not colors:
-        colors = [hex2color(c) for c in list(matplotlib.colors.cnames.values())]
+        colors = [hex2color(c) for c in cnames.values()]
 
     prop = g.property(property_name)
     keys = list(prop.keys())
@@ -104,9 +107,9 @@ def colorbar_lut(g, property_name, colors=[], N=5, fmt='%d'):
     if array_colors.max() > 1.:
         array_colors /= 255.
 
-    cmap = mpl.colors.ListedColormap(array_colors)
+    cmap = ListedColormap(array_colors)
 
-    cb = mpl.colorbar.ColorbarBase(ax, cmap=cmap,
+    cb = mpc.ColorbarBase(ax, cmap=cmap,
                                    ticks=ticks,
                                    boundaries=ticks,
                                    orientation='horizontal')
